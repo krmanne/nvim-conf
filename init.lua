@@ -40,6 +40,7 @@ vim.opt.scrolloff = 10
 vim.opt.showmode = false
 vim.opt.colorcolumn = "101"
 vim.opt.mouse = ""
+vim.o.exrc = true
 
 -- Indentation / Tabs
 vim.opt.expandtab = false
