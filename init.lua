@@ -139,6 +139,37 @@ _G._statusline.line_count = function()
 	return vim.api.nvim_buf_line_count(0)
 end
 
+_G._statusline.code_line_count = function()
+	local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+	local count = 0
+	local ft = vim.bo.filetype
+
+	local comment_patterns = {
+		lua = "^%s*%-%-",
+		python = "^%s*#",
+		sh = "^%s*#",
+		bash = "^%s*#",
+		c = "^%s*//",
+		cpp = "^%s*//",
+		javascript = "^%s*//",
+		typescript = "^%s*//",
+		rust = "^%s*//",
+		go = "^%s*//",
+	}
+
+	local comment_pattern = comment_patterns[ft]
+
+	for _, line in ipairs(lines) do
+		if line:match("%S") then
+			if not comment_pattern or not line:match(comment_pattern) then
+				count = count + 1
+			end
+		end
+	end
+
+	return count
+end
+
 vim.o.statusline = table.concat({
 	"%#StatusLineMode#",
 	"[%{v:lua._statusline.mode()}] ",
@@ -148,8 +179,9 @@ vim.o.statusline = table.concat({
 	"%#StatusLineError#E%{v:lua._statusline.diag_count('ERROR')} ",
 	"%#StatusLineWarn#W%{v:lua._statusline.diag_count('WARN')} ",
 	"%#StatusLineHint#H%{v:lua._statusline.diag_count('HINT')} ",
-	"%#StatusLineLines#[%{v:lua._statusline.line_count()}] ",
-	"%#StatusLineFileSize#[%{v:lua._statusline.file_size()}] ",
+	"%#StatusLineLines#[LC: %{v:lua._statusline.line_count()}] ",
+	"%#StatusLineLines#[LoC: %{v:lua._statusline.code_line_count()}] ",
+	"%#StatusLineFileSize#[FS: %{v:lua._statusline.file_size()}] ",
 	"%#StatusLineCur#[%l:%c]%#StatusLine#",
 })
 
