@@ -1,90 +1,86 @@
 return {
 	{
-		"vague2k/vague.nvim",
-		name = "vague",
+		"EdenEast/nightfox.nvim",
+		name = "nightfox",
 		lazy = false,
 		priority = 1000,
 
 		opts = {
-			transparent = true,
-			italic = false,
-
-			on_highlights = function(hl, c)
-				local statusline_bg = c.inactiveBg
-
-				-- Statusline
-				hl.StatusLine = { bg = statusline_bg, fg = c.fg }
-				hl.StatusLineMode = { bg = statusline_bg, fg = c.plus, bold = true }
-				hl.StatusLinePath = { bg = statusline_bg, fg = c.fg }
-				hl.StatusLineBranch = { bg = statusline_bg, fg = c.plus }
-				hl.StatusLineError = { bg = statusline_bg, fg = c.error }
-				hl.StatusLineWarn = { bg = statusline_bg, fg = c.warning }
-				hl.StatusLineHint = { bg = statusline_bg, fg = c.hint }
-				hl.StatusLineLines = { bg = statusline_bg, fg = c.comment }
-				hl.StatusLineFileSize = { bg = statusline_bg, fg = c.comment }
-				hl.StatusLineCur = { bg = statusline_bg, fg = c.plus, bold = true }
-
-				-- Transparency
-				hl.Normal = { bg = "none" }
-				hl.NormalNC = { bg = "none" }
-				hl.SignColumn = { bg = "none" }
-				hl.FoldColumn = { bg = "none" }
-				hl.LineNr = { bg = "none" }
-				hl.EndOfBuffer = { bg = "none" }
-				hl.ColorColumn = { bg = statusline_bg }
-				hl.CursorLine = { bg = "none" }
-				hl.CursorColumn = { bg = "none" }
-
-				-- Comments
-				hl.Comment = { fg = c.comment, italic = false }
-				hl["@comment"] = { fg = c.comment, italic = false }
-				hl["@comment.documentation"] = { fg = c.comment, italic = false }
-
-				-- Diagnostics
-				hl.DiagnosticUnderlineError = {
-					underline = true,
-					undercurl = false,
-					sp = c.error,
-				}
-				hl.DiagnosticUnderlineWarn = {
-					underline = true,
-					undercurl = false,
-					sp = c.warning,
-				}
-				hl.DiagnosticUnderlineInfo = {
-					underline = true,
-					undercurl = false,
-					sp = c.hint,
-				}
-				hl.DiagnosticUnderlineHint = {
-					underline = true,
-					undercurl = false,
-					sp = c.hint,
-				}
-
-				-- Disable italics globally
-				for _, group in pairs(hl) do
-					if type(group) == "table" then
-						group.italic = false
-					end
-				end
-
-				-- Comments remain non-italic
-				hl.Comment.italic = false
-				hl["@comment"].italic = false
-				hl["@comment.documentation"].italic = false
-
-				-- indent-blankline.nvim
-				hl.IblIndent = { fg = c.comment }
-				hl.IblScope = { fg = c.plus }
-				hl.IblWhitespace = { fg = c.comment }
-			end,
+			options = {
+				transparent = true,
+				styles = {
+					comments = "NONE",
+					keywords = "NONE",
+					functions = "NONE",
+					variables = "NONE",
+				},
+			},
 		},
 
 		config = function(_, opts)
 			vim.o.background = "dark"
-			require("vague").setup(opts)
-			vim.cmd.colorscheme("vague")
+			require("nightfox").setup(opts)
+			vim.cmd.colorscheme("carbonfox")
+
+			local c = require("nightfox.palette").load("carbonfox")
+			local hl = vim.api.nvim_set_hl
+
+			-- Statusline
+			local statusline_bg = c.bg1
+
+			hl(0, "StatusLine", { bg = statusline_bg, fg = c.fg1 })
+			hl(0, "StatusLineMode", { bg = statusline_bg, fg = c.cyan.base, bold = true })
+			hl(0, "StatusLinePath", { bg = statusline_bg, fg = c.fg1 })
+			hl(0, "StatusLineBranch", { bg = statusline_bg, fg = c.green.base })
+			hl(0, "StatusLineError", { bg = statusline_bg, fg = c.red.base })
+			hl(0, "StatusLineWarn", { bg = statusline_bg, fg = c.yellow.base })
+			hl(0, "StatusLineHint", { bg = statusline_bg, fg = c.magenta.base })
+			hl(0, "StatusLineLines", { bg = statusline_bg, fg = c.comment })
+			hl(0, "StatusLineFileSize", { bg = statusline_bg, fg = c.comment })
+			hl(0, "StatusLineCur", { bg = statusline_bg, fg = c.orange.base, bold = true })
+
+			-- Transparency
+			hl(0, "Normal", { bg = "NONE" })
+			hl(0, "NormalNC", { bg = "NONE" })
+			hl(0, "SignColumn", { bg = "NONE" })
+			hl(0, "FoldColumn", { bg = "NONE" })
+			hl(0, "LineNr", { bg = "NONE" })
+			hl(0, "EndOfBuffer", { bg = "NONE" })
+			hl(0, "ColorColumn", { bg = c.bg1 })
+			hl(0, "CursorLine", { bg = "NONE" })
+			hl(0, "CursorColumn", { bg = "NONE" })
+
+			-- Comments
+			hl(0, "Comment", { fg = c.comment, italic = false })
+			hl(0, "@comment", { fg = c.comment, italic = false })
+			hl(0, "@comment.documentation", { fg = c.comment, italic = false })
+
+			-- Diagnostics
+			hl(0, "DiagnosticUnderlineError", {
+				underline = true,
+				undercurl = false,
+				sp = c.red.base,
+			})
+			hl(0, "DiagnosticUnderlineWarn", {
+				underline = true,
+				undercurl = false,
+				sp = c.yellow.base,
+			})
+			hl(0, "DiagnosticUnderlineInfo", {
+				underline = true,
+				undercurl = false,
+				sp = c.cyan.base,
+			})
+			hl(0, "DiagnosticUnderlineHint", {
+				underline = true,
+				undercurl = false,
+				sp = c.magenta.base,
+			})
+
+			-- indent-blankline.nvim
+			hl(0, "IblIndent", { fg = c.bg3 })
+			hl(0, "IblScope", { fg = c.cyan.base })
+			hl(0, "IblWhitespace", { fg = c.bg3 })
 		end,
 	},
 }
