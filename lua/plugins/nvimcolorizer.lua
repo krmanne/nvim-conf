@@ -1,7 +1,22 @@
+vim.filetype.add({
+	extension = {
+		theme = "theme",
+	},
+})
+
 return {
 	{
 		"NvChad/nvim-colorizer.lua",
-		lazy = false,
+		ft = {
+			"markdown",
+			"html",
+			"css",
+			"scss",
+			"javascript",
+			"typescript",
+			"lua",
+			"theme",
+		},
 		opts = {
 			user_default_options = {
 				names = false,
